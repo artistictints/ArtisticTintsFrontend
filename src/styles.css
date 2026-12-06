@@ -3925,3 +3925,9 @@ html[data-theme="dark"] .customer-shop .collection-section .collection-heading--
 .shop-menu-contact {
   display: none !important;
 }
+
+
+/* Remove the decorative marquee band from the storefront. */
+.customer-shop .shop-marquee {
+  display: none !important;
+}
