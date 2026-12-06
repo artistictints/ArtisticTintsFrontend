@@ -3761,12 +3761,12 @@ html[data-theme="dark"] .customer-shop :where(button, input, select, textarea)::
 html[data-theme="dark"] .customer-shop :where(
   .category-sidebar, .contact-feedback, .upi-qr-frame, .checkout-discount,
   .orders-note, .cart-empty, .order-history-card-header, .info-contact,
-  .checkout-delivery-note, .address-empty
+  .checkout-delivery-note
 ),
 html[data-theme="dark"] .customer-shop :where(
   .category-sidebar, .contact-feedback, .upi-qr-frame, .checkout-discount,
   .orders-note, .cart-empty, .order-history-card-header, .info-contact,
-  .checkout-delivery-note, .address-empty
+  .checkout-delivery-note
 ) :where(h1, h2, h3, h4, p, small, label, strong, span, li, dt, dd, a:not(.is-active)) {
   color: #29335c;
 }
@@ -3793,7 +3793,7 @@ html[data-theme="dark"] .customer-shop :where(
   .cart-clear-button, .contact-feedback, .order-history-card-header,
   .order-items-table th, .order-payment-notice.is-success,
   .order-payment-notice.is-pending, .order-status-badge,
-  .checkout-delivery-note, .upi-qr-frame, .address-empty,
+  .checkout-delivery-note, .upi-qr-frame,
   .address-cancel-button, .checkout-discount, .checkout-discount-remove,
   .orders-note, .cart-empty, .info-contact
 ) {
@@ -3805,7 +3805,7 @@ html[data-theme="dark"] .customer-shop :where(
   .cart-clear-button, .contact-feedback, .order-history-card-header,
   .order-items-table th, .order-payment-notice.is-success,
   .order-payment-notice.is-pending, .order-status-badge,
-  .checkout-delivery-note, .upi-qr-frame, .address-empty,
+  .checkout-delivery-note, .upi-qr-frame,
   .address-cancel-button, .checkout-discount, .checkout-discount-remove,
   .orders-note, .cart-empty, .info-contact
 ) :where(h1, h2, h3, h4, p, small, label, strong, span, a, li, dt, dd, th, td, legend, figcaption) {

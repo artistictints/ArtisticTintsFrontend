@@ -4,9 +4,9 @@ import Footer from '../components/Footer.jsx';
 
 const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL
   || `${window.location.protocol}//${window.location.hostname}:8082`;
-const apiBaseUrl = window.location.hostname === 'artistic-tints-web.onrender.com'
-  ? window.location.origin
-  : configuredApiBaseUrl;
+const apiBaseUrl = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+  ? configuredApiBaseUrl
+  : window.location.origin;
 
 const instagramUrl = 'https://www.instagram.com/artistic_tints_2?fqnt=cGx2OWYwNG5yeW93';
 

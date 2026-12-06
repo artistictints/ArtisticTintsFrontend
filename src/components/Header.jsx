@@ -9,9 +9,9 @@ import useCartCount from '../hooks/useCartCount.js';
 
 const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL
   || `${window.location.protocol}//${window.location.hostname}:8082`;
-const apiBaseUrl = window.location.hostname === 'artistic-tints-web.onrender.com'
-  ? window.location.origin
-  : configuredApiBaseUrl;
+const apiBaseUrl = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+  ? configuredApiBaseUrl
+  : window.location.origin;
 
 const navigation = [
   { href: '/customerhome', label: 'Discover' },
@@ -53,7 +53,7 @@ export default function Header({ username, onLogout }) {
     }
 
     let active = true;
-    fetch(`${apiBaseUrl}/api/users/me`, { credentials: 'include' })
+    fetch(`${apiBaseUrl}/api/users/me`, { credentials: 'include', cache: 'no-store' })
       .then(async (response) => {
         if (!response.ok) throw new Error('Not signed in');
         const result = await response.json();

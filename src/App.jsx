@@ -19,9 +19,9 @@ import AddressesPage from './pages/AddressesPage.jsx';
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
   || `${window.location.protocol}//${window.location.hostname}:8082`;
-const customerApiBaseUrl = window.location.hostname === 'artistic-tints-web.onrender.com'
-  ? window.location.origin
-  : apiBaseUrl;
+const customerApiBaseUrl = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+  ? apiBaseUrl
+  : window.location.origin;
 
 const mobileDevicePattern = /Android|webOS|iPhone|iPad|iPod|BlackBerry|Windows Phone|Mobile/i;
 
@@ -251,6 +251,16 @@ function LoginPage({ admin = false }) {
       if (admin && result.role !== 'ADMIN') {
         setError('This account does not have administrator access.');
         return;
+      }
+      if (!admin) {
+        const sessionResponse = await fetch(`${customerApiBaseUrl}/api/users/me`, {
+          credentials: 'include',
+          cache: 'no-store',
+        });
+        if (!sessionResponse.ok) {
+          setError('Your password was accepted, but this device did not keep the sign-in session. Please refresh and try again.');
+          return;
+        }
       }
       window.location.replace(nextPath || (admin ? '/admin/dashboard' : '/customerhome'));
     } catch {
