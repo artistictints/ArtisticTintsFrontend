@@ -3770,3 +3770,17 @@ html[data-theme="dark"] .customer-shop :where(
 ) :where(h1, h2, h3, h4, p, small, label, strong, span, li, dt, dd, a:not(.is-active)) {
   color: #29335c;
 }
+
+
+/* The featured home panel stays light in dark mode, so keep its text dark. */
+html[data-theme="dark"] .customer-shop .hero-note {
+  color: #29335c;
+}
+html[data-theme="dark"] .customer-shop .hero-note :where(
+  h2, h2 em, strong, small, span, a
+) {
+  color: #29335c;
+}
+html[data-theme="dark"] .customer-shop .hero-note .hero-note-list li > span {
+  color: #ffffff;
+}
