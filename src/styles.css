@@ -1206,6 +1206,8 @@ a {
 .admin-section-title h2 { margin: 6px 0 0; font-family: 'Playfair Display', serif; font-size: 25px; font-weight: 500; }
 .admin-section-title h2 span { margin-left: 6px; color: rgba(41,51,92,.5); font-family: 'DM Sans', sans-serif; font-size: 13px; }
 .admin-text-button { padding: 7px 0; border: 0; color: #29335c; background: transparent; font: inherit; font-size: 11px; text-decoration: underline; cursor: pointer; }
+.admin-user-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.admin-text-button.is-danger { color: #853842; }
 .admin-product-form { display: grid; gap: 14px; }
 .admin-product-form label { display: grid; gap: 7px; color: #29335c; font-size: 11px; font-weight: 700; }
 .admin-product-form input, .admin-product-form textarea, .admin-product-form select { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid rgba(41,51,92,.2); border-radius: 5px; outline: none; color: #29335c; background: #fff; font: inherit; font-size: 12px; }

@@ -95,6 +95,22 @@ export default function AdminUsersPage() {
     setFeedback({ message, error: true });
   }
 
+  async function deleteUser(user) {
+    if (user.role === 'ADMIN') return;
+    const confirmed = window.confirm(
+      `Delete ${user.username} (#${user.id}) permanently?\n\n`
+      + 'This removes the account, its cart, saved addresses and order history. This cannot be undone.',
+    );
+    if (!confirmed) return;
+    try {
+      await adminRequest(`/admin/users/${user.id}`, { method: 'DELETE' });
+      if (expandedId === user.id) setExpandedId(null);
+      showSuccess(`Deleted ${user.username} and their account data.`);
+    } catch (requestError) {
+      showError(requestError.message);
+    }
+  }
+
   return (
     <main className="admin-dashboard-page">
       <AdminHeader />
@@ -132,7 +148,7 @@ export default function AdminUsersPage() {
                     <th>Joined</th>
                     <th>Orders</th>
                     <th>Last order</th>
-                    <th><span className="sr-only">Details</span></th>
+                    <th><span className="sr-only">Actions</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -149,15 +165,26 @@ export default function AdminUsersPage() {
                           <td>{orders.length}</td>
                           <td>{orders.length ? formatDay(localDateKey(orders[0].date)) : '—'}</td>
                           <td>
-                            <button
-                              aria-expanded={expanded}
-                              className="admin-text-button"
-                              onClick={() => setExpandedId(expanded ? null : user.id)}
-                              type="button"
-                            >
-                              {expanded ? 'Hide orders' : 'View orders'}
-                              <span className="admin-text-button-icon" aria-hidden="true">▾</span>
-                            </button>
+                            <div className="admin-user-actions">
+                              <button
+                                aria-expanded={expanded}
+                                className="admin-text-button"
+                                onClick={() => setExpandedId(expanded ? null : user.id)}
+                                type="button"
+                              >
+                                {expanded ? 'Hide orders' : 'View orders'}
+                                <span className="admin-text-button-icon" aria-hidden="true">▾</span>
+                              </button>
+                              {user.role !== 'ADMIN' && (
+                                <button
+                                  className="admin-text-button is-danger"
+                                  onClick={() => deleteUser(user)}
+                                  type="button"
+                                >
+                                  Delete
+                                </button>
+                              )}
+                            </div>
                           </td>
                         </tr>
                         {expanded && (

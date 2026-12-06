@@ -229,12 +229,18 @@ function RegistrationPage() {
             <span className="eyebrow">
               {verifying ? 'One last step' : 'Your next favorite thing starts here'}
             </span>
-            <h2 id="registration-title">{verifying ? 'Verify your phone' : 'Create your account'}</h2>
+            <h2 id="registration-title">{verifying ? (registration?.verificationChannel === 'EMAIL' ? 'Verify your email' : 'Verify your phone') : 'Create your account'}</h2>
             <p>
               {verifying ? (
-                <>
-                  We sent a 6-digit code by SMS to <strong>{registration?.maskedPhone}</strong>.
-                </>
+                registration?.verificationChannel === 'EMAIL' ? (
+                  <>
+                    We sent a 6-digit code to <strong>{registration?.maskedEmail}</strong>. Check your inbox and spam folder.
+                  </>
+                ) : (
+                  <>
+                    We sent a 6-digit code by SMS to <strong>{registration?.maskedPhone}</strong>.
+                  </>
+                )
               ) : 'Join Artistic Tints and make it yours.'}
             </p>
           </div>
@@ -272,7 +278,7 @@ function RegistrationPage() {
                 {submitting ? <><span className="spinner" aria-hidden="true" /> Verifying…</> : 'Verify & create account'}
               </button>
               <button className="link-button" disabled={submitting} onClick={resetToDetails} type="button">
-                Use a different phone number
+                Use different details
               </button>
             </form>
           ) : (
@@ -286,11 +292,11 @@ function RegistrationPage() {
               <label htmlFor="phone">Phone number</label>
               <input autoComplete="tel" id="phone" name="phone" onChange={updateField}
                 placeholder="+91 98765 43210" required type="tel" value={form.phone} />
-              <p className="field-hint">We send a one-time code by SMS to confirm this number.</p>
+              <p className="field-hint">We use this number for delivery updates.</p>
               <label htmlFor="password">Password</label>
               <input autoComplete="new-password" id="password" name="password" onChange={updateField}
-                placeholder="At least 6 characters" required minLength={6} type="password" value={form.password} />
-              <p className="field-hint">Use at least 6 characters.</p>
+                placeholder="At least 8 characters" required minLength={8} type="password" value={form.password} />
+              <p className="field-hint">Use at least 8 characters.</p>
               {error && (
                 <div className="form-error" role="alert">
                   {error}
