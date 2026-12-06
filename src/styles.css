@@ -3755,3 +3755,18 @@ html[data-theme="dark"] .customer-shop :where(button, input, select, textarea)::
     .info-page-card, .customer-search-results a, .profile-popover a
   ) { color: #29335c; }
 }
+
+
+/* Keep copy readable on the light cards that remain in dark mode. */
+html[data-theme="dark"] .customer-shop :where(
+  .category-sidebar, .contact-feedback, .upi-qr-frame, .checkout-discount,
+  .orders-note, .cart-empty, .order-history-card-header, .info-contact,
+  .checkout-delivery-note, .address-empty
+),
+html[data-theme="dark"] .customer-shop :where(
+  .category-sidebar, .contact-feedback, .upi-qr-frame, .checkout-discount,
+  .orders-note, .cart-empty, .order-history-card-header, .info-contact,
+  .checkout-delivery-note, .address-empty
+) :where(h1, h2, h3, h4, p, small, label, strong, span, li, dt, dd, a:not(.is-active)) {
+  color: #29335c;
+}
