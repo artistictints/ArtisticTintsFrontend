@@ -3911,3 +3911,11 @@ html[data-theme="dark"] .customer-shop .category-page-section .collection-headin
   background-color: #eef0f5;
   border-color: #c4c9d6;
 }
+
+
+/* Discover's sortable collection intro is a separate light panel. */
+html[data-theme="dark"] .customer-shop .collection-section .collection-heading--sortable > p {
+  color: #202943;
+  background: #eef0f5;
+  border-color: #c4c9d6;
+}
