@@ -3857,3 +3857,25 @@ html[data-theme="dark"] .customer-shop .product-add-button:not(:disabled):hover 
   background-color: #40517f;
   border-color: #40517f;
 }
+
+
+/* Keep header controls and discover dividers legible in dark mode. */
+html[data-theme="dark"] .customer-shop .customer-search-form button {
+  color: #11131a;
+}
+html[data-theme="dark"] .customer-shop .customer-search-form button:hover {
+  color: #fff;
+}
+html[data-theme="dark"] .customer-shop .profile-avatar {
+  color: #29335c;
+}
+html[data-theme="dark"] .customer-shop .shop-menu-bar {
+  border-top-color: rgba(226, 231, 247, .07);
+  border-bottom-color: rgba(226, 231, 247, .07);
+}
+html[data-theme="dark"] .customer-shop .hero-product-divider {
+  background-color: rgba(41, 51, 92, .22);
+}
+html[data-theme="dark"] .customer-shop .hero-bottomline {
+  border-top-color: rgba(41, 51, 92, .18);
+}
