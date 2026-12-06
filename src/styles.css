@@ -3734,3 +3734,24 @@ html[data-theme="dark"] .customer-shop :where(button, input, select, textarea)::
 
 
 .product-image-placeholder[hidden] { display: none; }
+
+
+/* Keep light-theme copy crisp on narrow phone screens. */
+@media (max-width: 640px) {
+  html:not([data-theme="dark"]) .customer-shop {
+    --ink-70: rgba(41, 51, 92, .9);
+    --ink-55: rgba(41, 51, 92, .78);
+    --muted: rgba(41, 51, 92, .86);
+  }
+  html:not([data-theme="dark"]) .customer-shop :where(
+    .collection-heading > p, .catalog-sort, .catalog-search-note,
+    .category-sidebar-nav a:not(.is-active), .category-nav button:not(.active),
+    .product-details h3, .product-details strong, .catalog-state,
+    .shop-footer .footer-brand p, .shop-footer .footer-nav a,
+    .shop-footer .footer-contact a, .shop-footer .footer-location,
+    .cart-page-heading p, .cart-line-info p, .cart-summary,
+    .checkout-summary, .checkout-block, .addresses-page-card,
+    .address-card, .payment-method-option, .order-history-card,
+    .info-page-card, .customer-search-results a, .profile-popover a
+  ) { color: #29335c; }
+}
