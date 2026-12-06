@@ -30,7 +30,7 @@ export default function ProfileDropdown({ username, onLogout }) {
         <div className="profile-popover" role="menu">
           <div className="popover-identity"><span>Signed in as</span><strong>{username || 'Customer'}</strong></div>
           <a href="/orders" role="menuitem" onClick={() => setOpen(false)}>Orders <span aria-hidden="true">→</span></a>
-          <a href="/addresses" role="menuitem" onClick={() => setOpen(false)}>Saved addresses <span aria-hidden="true">→</span></a>
+          <a href="/addresses" role="menuitem" onClick={() => setOpen(false)}>Delivery address <span aria-hidden="true">→</span></a>
           <button type="button" role="menuitem" onClick={onLogout}>Log out <span aria-hidden="true">↗</span></button>
         </div>
       )}
