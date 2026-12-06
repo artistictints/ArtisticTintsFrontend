@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: artistic-tints-web
+    runtime: static
+    buildCommand: npm run build
+    staticPublishPath: ./dist
+    autoDeploy: true
+    envVars:
+      # Set this in the Render dashboard to the deployed backend origin,
+      # for example https://artistic-tints-api.onrender.com (no trailing slash).
+      - key: VITE_API_BASE_URL
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
