@@ -152,6 +152,8 @@ export default function OrdersPage() {
               const isUpi = String(order.paymentMethod).toUpperCase() === 'UPI';
               const isCod = String(order.paymentMethod).toUpperCase() === 'COD';
               const isVerified = status === 'SUCCESS';
+              const fulfillment = String(order.fulfillmentStatus || 'AWAITING_DELIVERY').toUpperCase();
+              const isDelivered = fulfillment === 'DELIVERED' || fulfillment === 'CLOSED';
               const discountAmount = Number(order.discountAmount) || 0;
               return (
                 <article className={`order-history-card${isVerified ? '' : ' is-unconfirmed'}`} key={order.id}>
@@ -170,6 +172,11 @@ export default function OrdersPage() {
                       <span className={`order-status-badge is-${isCod ? 'success' : status.toLowerCase()}`}>
                         {isCod ? 'CONFIRMED' : status}
                       </span>
+                      {isVerified && (
+                        <span className={`order-status-badge ${isDelivered ? 'is-delivered' : 'is-awaiting-delivery'}`}>
+                          {isDelivered ? 'DELIVERED' : 'AWAITING DELIVERY'}
+                        </span>
+                      )}
                     </div>
                   </header>
 
@@ -182,12 +189,16 @@ export default function OrdersPage() {
                         <small>Phone: {order.delivery.phone}</small>
                       </div>
                       <div>
-                        <span className="shop-eyebrow">ESTIMATED DELIVERY</span>
-                        <strong>10–15 working days</strong>
-                        <p>
-                          {formatDeliveryDate(order.delivery.earliestDeliveryDate)} –{' '}
-                          {formatDeliveryDate(order.delivery.latestDeliveryDate)}
-                        </p>
+                        <span className="shop-eyebrow">DELIVERY STATUS</span>
+                        <strong>{isDelivered ? 'Delivered' : 'Awaiting delivery'}</strong>
+                        {isDelivered ? (
+                          <p>This order was marked delivered by Artistic Tints. It stays in your order history.</p>
+                        ) : (
+                          <p>
+                            Estimated {formatDeliveryDate(order.delivery.earliestDeliveryDate)} –{' '}
+                            {formatDeliveryDate(order.delivery.latestDeliveryDate)}
+                          </p>
+                        )}
                         <small>Shipping: {formatPrice(order.delivery.shippingAmount)}</small>
                       </div>
                     </section>

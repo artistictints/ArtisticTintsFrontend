@@ -1078,6 +1078,8 @@ a {
 .order-status-badge.is-success { color: #22634f; background: #dff5ec; }
 .order-status-badge.is-pending { color: #29335c; background: #d9f0ff; }
 .order-status-badge.is-failed { color: #853842; background: #fff0f1; }
+.order-status-badge.is-delivered { color: #22634f; background: #dff5ec; }
+.order-status-badge.is-awaiting-delivery { color: #29335c; background: #d9f0ff; }
 .order-payment-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 24px; padding: 18px 24px; border-bottom: 1px solid rgba(41, 51, 92, .1); background: #fbfdff; }
 .order-payment-panel > div:first-child { display: grid; gap: 4px; }
 .order-payment-panel strong { color: #29335c; font-size: 12px; }
