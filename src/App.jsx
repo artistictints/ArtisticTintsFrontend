@@ -172,6 +172,13 @@ function RegistrationPage() {
         setError(result.message || 'We could not start your registration. Please try again.');
         return;
       }
+      if (result.verificationRequired === false) {
+        const target = nextPath
+          ? `/login?registered=1&next=${encodeURIComponent(nextPath)}`
+          : '/login?registered=1';
+        window.location.assign(target);
+        return;
+      }
       setRegistration(result);
       setCode('');
       setStep('verify');
@@ -310,6 +317,7 @@ function RegistrationPage() {
 
 function LoginPage({ admin = false }) {
   const nextPath = safeRedirectPath(new URLSearchParams(window.location.search).get('next'), admin);
+  const registered = new URLSearchParams(window.location.search).get('registered') === '1';
   const [form, setForm] = useState({ username: '', password: '' });
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -358,7 +366,7 @@ function LoginPage({ admin = false }) {
           <div className="form-heading">
             <span className="eyebrow">{admin ? 'Administrator access' : 'Welcome back'}</span>
             <h2 id="login-title">{admin ? 'Admin sign in' : 'Sign in to your account'}</h2>
-            <p>{admin ? 'Sign in with your administrator account.' : 'Use your Artistic Tints username and password.'}</p>
+            <p>{admin ? 'Sign in with your administrator account.' : registered ? 'Your account is ready — sign in to continue.' : 'Use your Artistic Tints username and password.'}</p>
           </div>
           <form onSubmit={handleSubmit} className="registration-form">
             <label htmlFor="login-username">Username</label>
