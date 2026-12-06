@@ -3731,3 +3731,6 @@ html[data-theme="dark"] .customer-shop :where(button, input, select, textarea)::
   .auth-card .form-panel { padding: 22px 18px; }
   .auth-card .mobile-brand { margin-bottom: 18px; }
 }
+
+
+.product-image-placeholder[hidden] { display: none; }
