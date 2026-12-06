@@ -17,11 +17,11 @@ import ProductDetailPage from './pages/ProductDetailPage.jsx';
 import CheckoutPage from './pages/CheckoutPage.jsx';
 import AddressesPage from './pages/AddressesPage.jsx';
 
-const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
   || `${window.location.protocol}//${window.location.hostname}:8082`;
-const apiBaseUrl = window.location.hostname === 'artistic-tints-web.onrender.com'
+const customerApiBaseUrl = window.location.hostname === 'artistic-tints-web.onrender.com'
   ? window.location.origin
-  : configuredApiBaseUrl;
+  : apiBaseUrl;
 
 const mobileDevicePattern = /Android|webOS|iPhone|iPad|iPod|BlackBerry|Windows Phone|Mobile/i;
 
