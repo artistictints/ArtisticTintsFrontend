@@ -3686,3 +3686,48 @@ html[data-theme="dark"] .customer-shop :where(button, input, select, textarea)::
   .shop-footer .footer-nav a { font-size: 11px; }
   .footer-base { width: calc(100% - 28px); }
 }
+
+
+/* Responsive sign-in and account forms on phone viewports */
+@media (max-width: 700px) {
+  .auth-shell {
+    min-height: 100svh;
+    padding: clamp(12px, 4vw, 20px);
+    align-items: flex-start;
+  }
+  .auth-card {
+    width: min(100%, 480px);
+    min-height: 0;
+    max-height: none;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+  }
+  .auth-card .brand-panel { display: none; }
+  .auth-card .mobile-brand { display: block; margin: 0 0 22px; }
+  .auth-card .brand--compact { gap: 10px; }
+  .auth-card .brand--compact img { width: 54px; height: 54px; }
+  .auth-card .brand--compact strong { font-size: 18px; }
+  .auth-card .form-panel {
+    width: 100%;
+    padding: clamp(22px, 6vw, 32px);
+    justify-content: flex-start;
+  }
+  .auth-card .form-heading { margin-bottom: 22px; }
+  .auth-card .form-heading h2,
+  .auth-card .destination-panel h2 { font-size: clamp(26px, 7vw, 32px); }
+  .auth-card .form-heading p { font-size: 14px; }
+  .auth-card .registration-form { gap: 9px; }
+  .auth-card .registration-form label { margin-top: 5px; }
+  .auth-card .registration-form input { min-height: 50px; height: auto; font-size: 16px; }
+  .auth-card .submit-button { min-height: 50px; height: auto; }
+  .auth-card .login-prompt { margin-top: 20px; }
+  .auth-card .terms-note { font-size: 11px; }
+}
+@media (max-width: 380px) {
+  .auth-shell { padding: 10px; }
+  .auth-card { border-radius: 14px; }
+  .auth-card .form-panel { padding: 22px 18px; }
+  .auth-card .mobile-brand { margin-bottom: 18px; }
+}
