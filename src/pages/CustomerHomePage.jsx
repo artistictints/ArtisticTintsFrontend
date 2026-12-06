@@ -6,8 +6,11 @@ import ProductList from '../components/ProductList.jsx';
 import ProductSortSelect from '../components/ProductSortSelect.jsx';
 import HeroProductShowcase from '../components/HeroProductShowcase.jsx';
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL
   || `${window.location.protocol}//${window.location.hostname}:8082`;
+const apiBaseUrl = window.location.hostname === 'artistic-tints-web.onrender.com'
+  ? window.location.origin
+  : configuredApiBaseUrl;
 
 export default function CustomerHomePage() {
   const params = new URLSearchParams(window.location.search);
