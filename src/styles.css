@@ -3879,3 +3879,15 @@ html[data-theme="dark"] .customer-shop .hero-product-divider {
 html[data-theme="dark"] .customer-shop .hero-bottomline {
   border-top-color: rgba(41, 51, 92, .18);
 }
+
+
+/* Make the Discover and footer order links crisp against the dark canvas. */
+html[data-theme="dark"] .customer-shop .shop-menu-nav a,
+html[data-theme="dark"] .customer-shop .shop-footer .footer-nav a {
+  color: #fff;
+  font-weight: 700;
+}
+html[data-theme="dark"] .customer-shop .shop-menu-nav a:hover,
+html[data-theme="dark"] .customer-shop .shop-footer .footer-nav a:hover {
+  color: #fff;
+}
