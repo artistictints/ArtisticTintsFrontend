@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CART_CHANGED_EVENT } from '../api/cartEvents.js';
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL
   || `${window.location.protocol}//${window.location.hostname}:8082`;
+const apiBaseUrl = window.location.hostname === 'artistic-tints-web.onrender.com'
+  ? window.location.origin
+  : configuredApiBaseUrl;
 
 export default function useCartCount() {
   const [count, setCount] = useState(0);
