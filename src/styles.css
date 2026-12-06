@@ -3891,3 +3891,23 @@ html[data-theme="dark"] .customer-shop .shop-menu-nav a:hover,
 html[data-theme="dark"] .customer-shop .shop-footer .footer-nav a:hover {
   color: #fff;
 }
+
+
+/* Lower the account banner slightly and keep its light action readable. */
+html[data-theme="dark"] .customer-shop .account-cta {
+  margin-top: 20px;
+}
+html[data-theme="dark"] .customer-shop .account-cta .account-cta-primary {
+  color: #202943;
+}
+html[data-theme="dark"] .customer-shop .account-cta .account-cta-primary:hover {
+  color: #202943;
+}
+
+/* The collection intro remains a light panel in dark mode. */
+html[data-theme="dark"] .customer-shop .products-page-section .collection-heading > p,
+html[data-theme="dark"] .customer-shop .category-page-section .collection-heading > p {
+  color: #202943;
+  background-color: #eef0f5;
+  border-color: #c4c9d6;
+}
