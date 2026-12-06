@@ -23,7 +23,20 @@ export default function Header({ username, onLogout }) {
   const [accountName, setAccountName] = useState(username || '');
   const [authResolved, setAuthResolved] = useState(Boolean(username));
   const [currentHash, setCurrentHash] = useState(window.location.hash);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('artistic-tints-theme')
+        || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {
+      return 'light';
+    }
+  });
   const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('artistic-tints-theme', theme); } catch { /* Theme still works for this visit. */ }
+  }, [theme]);
 
   useEffect(() => {
     const updateHash = () => setCurrentHash(window.location.hash);
@@ -67,6 +80,16 @@ export default function Header({ username, onLogout }) {
         <CustomerSearch />
         <div className="header-actions">
           <CartIcon count={cartCount} />
+          <button
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            aria-pressed={theme === 'dark'}
+            className="theme-toggle"
+            onClick={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
+            type="button"
+          >
+            <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+            {theme === 'dark' ? 'Light' : 'Dark'}
+          </button>
           <span className="header-divider" aria-hidden="true" />
           {accountName ? (
             <ProfileDropdown username={accountName} onLogout={onLogout} />
