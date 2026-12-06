@@ -1,5 +1,8 @@
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL
   || `${window.location.protocol}//${window.location.hostname}:8082`;
+const apiBaseUrl = window.location.hostname === 'artistic-tints-web.onrender.com'
+  ? window.location.origin
+  : configuredApiBaseUrl;
 
 export async function shopRequest(path, options = {}) {
   const response = await fetch(`${apiBaseUrl}${path}`, { ...options, credentials: 'include' });
