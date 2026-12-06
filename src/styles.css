@@ -3828,3 +3828,32 @@ html[data-theme="dark"] .customer-shop .product-image-wrap .product-category {
   color: #202943 !important;
   background: rgba(255, 255, 255, .96);
 }
+
+
+/* Keep light badges and accent controls readable against pale surfaces in dark mode. */
+html[data-theme="dark"] .customer-shop :where(
+  .product-category, .hero-product-chip, .address-label-chip,
+  .catalog-pagination button:not(.is-active), .product-detail-add,
+  .address-cancel-button, .cart-clear-button, .checkout-discount-remove
+) {
+  color: #202943;
+}
+html[data-theme="dark"] .customer-shop :where(
+  .category-nav button:hover, .category-nav button.active,
+  .catalog-pagination button.is-active, .quick-add,
+  .product-add-button, .cart-count, .shop-toast
+) {
+  color: #11131a;
+  background-color: #c5d4fb;
+  border-color: #c5d4fb;
+}
+html[data-theme="dark"] .customer-shop .quick-add:hover {
+  color: #fff;
+  background-color: #40517f;
+  border-color: #40517f;
+}
+html[data-theme="dark"] .customer-shop .product-add-button:not(:disabled):hover {
+  color: #fff;
+  background-color: #40517f;
+  border-color: #40517f;
+}
