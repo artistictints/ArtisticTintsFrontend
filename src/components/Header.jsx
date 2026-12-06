@@ -7,8 +7,11 @@ import ScrollProgress from './ScrollProgress.jsx';
 import ScrollReveal from './ScrollReveal.jsx';
 import useCartCount from '../hooks/useCartCount.js';
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL
   || `${window.location.protocol}//${window.location.hostname}:8082`;
+const apiBaseUrl = window.location.hostname === 'artistic-tints-web.onrender.com'
+  ? window.location.origin
+  : configuredApiBaseUrl;
 
 const navigation = [
   { href: '/customerhome', label: 'Discover' },
