@@ -3821,3 +3821,10 @@ html[data-theme="dark"] .customer-shop :where(
 ) {
   color: #853842;
 }
+
+
+/* Product category pills stay light over product photography in dark mode. */
+html[data-theme="dark"] .customer-shop .product-image-wrap .product-category {
+  color: #202943 !important;
+  background: rgba(255, 255, 255, .96);
+}
