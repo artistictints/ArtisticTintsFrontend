@@ -2,8 +2,11 @@ import { useCallback, useState } from 'react';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL
   || `${window.location.protocol}//${window.location.hostname}:8082`;
+const apiBaseUrl = window.location.hostname === 'artistic-tints-web.onrender.com'
+  ? window.location.origin
+  : configuredApiBaseUrl;
 
 const instagramUrl = 'https://www.instagram.com/artistic_tints_2?fqnt=cGx2OWYwNG5yeW93';
 
