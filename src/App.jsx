@@ -137,23 +137,13 @@ function BrandPanel({ login = false, admin = false }) {
 }
 function RegistrationPage() {
   const nextPath = safeRedirectPath(new URLSearchParams(window.location.search).get('next'));
-  const [step, setStep] = useState('details');
-  const [form, setForm] = useState({ username: '', email: '', phone: '', password: '' });
-  const [code, setCode] = useState('');
-  const [registration, setRegistration] = useState(null);
+  const [form, setForm] = useState({ username: '', email: '', password: '' });
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   function updateField(event) {
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
     if (error) setError('');
-  }
-
-  function resetToDetails() {
-    setStep('details');
-    setCode('');
-    setRegistration(null);
-    setError('');
   }
 
   async function handleSubmit(event) {
@@ -169,55 +159,19 @@ function RegistrationPage() {
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
-        setError(result.message || 'We could not start your registration. Please try again.');
+        setError(result.message || 'We could not create your account. Please try again.');
         return;
       }
-      if (result.verificationRequired === false) {
-        const target = nextPath
-          ? `/login?registered=1&next=${encodeURIComponent(nextPath)}`
-          : '/login?registered=1';
-        window.location.assign(target);
-        return;
-      }
-      setRegistration(result);
-      setCode('');
-      setStep('verify');
+      const target = nextPath
+        ? `/login?registered=1&next=${encodeURIComponent(nextPath)}`
+        : '/login?registered=1';
+      window.location.assign(target);
     } catch {
       setError('Unable to reach the server. Check your connection and try again.');
     } finally {
       setSubmitting(false);
     }
   }
-
-  async function handleVerify(event) {
-    event.preventDefault();
-    if (!registration) {
-      resetToDetails();
-      return;
-    }
-    setError('');
-    setSubmitting(true);
-
-    try {
-      const response = await fetch(`${apiBaseUrl}/api/users/register/verify`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ registrationId: registration.registrationId, code }),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        setError(result.message || 'We could not verify that code. Please try again.');
-        return;
-      }
-      window.location.assign(nextPath ? `/login?next=${encodeURIComponent(nextPath)}` : '/login');
-    } catch {
-      setError('Unable to reach the server. Check your connection and try again.');
-    } finally {
-      setSubmitting(false);
-    }
-  }
-
-  const verifying = step === 'verify';
 
   return (
     <main className="auth-shell">
@@ -226,95 +180,34 @@ function RegistrationPage() {
         <div className="form-panel">
           <div className="mobile-brand"><Brand compact /></div>
           <div className="form-heading">
-            <span className="eyebrow">
-              {verifying ? 'One last step' : 'Your next favorite thing starts here'}
-            </span>
-            <h2 id="registration-title">{verifying ? (registration?.verificationChannel === 'EMAIL' ? 'Verify your email' : 'Verify your phone') : 'Create your account'}</h2>
-            <p>
-              {verifying ? (
-                registration?.verificationChannel === 'EMAIL' ? (
-                  <>
-                    We sent a 6-digit code to <strong>{registration?.maskedEmail}</strong>. Check your inbox and spam folder.
-                  </>
-                ) : (
-                  <>
-                    We sent a 6-digit code by SMS to <strong>{registration?.maskedPhone}</strong>.
-                  </>
-                )
-              ) : 'Join Artistic Tints and make it yours.'}
-            </p>
+            <span className="eyebrow">Your next favorite thing starts here</span>
+            <h2 id="registration-title">Create your account</h2>
+            <p>Join Artistic Tints and make it yours.</p>
           </div>
-          {verifying ? (
-            <form onSubmit={handleVerify} className="registration-form">
-              <label htmlFor="otp-code">Verification code</label>
-              <input
-                autoComplete="one-time-code"
-                autoFocus
-                className="otp-input"
-                id="otp-code"
-                inputMode="numeric"
-                maxLength={6}
-                name="code"
-                onChange={(event) => {
-                  setCode(event.target.value.replace(/\D/g, '').slice(0, 6));
-                  if (error) setError('');
-                }}
-                pattern="[0-9]{6}"
-                placeholder="Enter the 6-digit code"
-                required
-                type="text"
-                value={code}
-              />
-              <p className="field-hint">
-                The code expires in {Math.round((registration?.expiresInSeconds || 600) / 60)} minutes.
-                Only enter it on this page and never share it with anyone.
-              </p>
-              {error && (
-                <div className="form-error" role="alert">
-                  {error}
-                </div>
-              )}
-              <button className="submit-button" disabled={submitting || code.length !== 6} type="submit">
-                {submitting ? <><span className="spinner" aria-hidden="true" /> Verifying…</> : 'Verify & create account'}
-              </button>
-              <button className="link-button" disabled={submitting} onClick={resetToDetails} type="button">
-                Use different details
-              </button>
-            </form>
-          ) : (
-            <form onSubmit={handleSubmit} className="registration-form">
-              <label htmlFor="username">Username</label>
-              <input autoComplete="username" id="username" name="username" onChange={updateField}
-                placeholder="Choose a username" required value={form.username} />
-              <label htmlFor="email">Email address</label>
-              <input autoComplete="email" id="email" name="email" onChange={updateField}
-                placeholder="you@example.com" required type="email" value={form.email} />
-              <label htmlFor="phone">Phone number</label>
-              <input autoComplete="tel" id="phone" name="phone" onChange={updateField}
-                placeholder="+91 98765 43210" required type="tel" value={form.phone} />
-              <p className="field-hint">We use this number for delivery updates.</p>
-              <label htmlFor="password">Password</label>
-              <input autoComplete="new-password" id="password" name="password" onChange={updateField}
-                placeholder="At least 8 characters" required minLength={8} type="password" value={form.password} />
-              <p className="field-hint">Use at least 8 characters.</p>
-              {error && (
-                <div className="form-error" role="alert">
-                  {error}
-                </div>
-              )}
-              <button className="submit-button" disabled={submitting} type="submit">
-                {submitting ? <><span className="spinner" aria-hidden="true" /> Sending code…</> : 'Sign Up'}
-              </button>
-            </form>
-          )}
-          {!verifying && (
-            <>
-              <p className="login-prompt">
-                Already a user? <a href="/login">Log in here</a>
-              </p>
-              <p className="terms-note">By signing up, you agree to our terms and privacy policy.</p>
-            </>
-          )}
+          <form onSubmit={handleSubmit} className="registration-form">
+            <label htmlFor="username">Username</label>
+            <input autoComplete="username" id="username" name="username" onChange={updateField}
+              placeholder="Choose a username" required value={form.username} />
+            <label htmlFor="email">Email address</label>
+            <input autoComplete="email" id="email" name="email" onChange={updateField}
+              placeholder="you@example.com" required type="email" value={form.email} />
+            <label htmlFor="password">Password</label>
+            <input autoComplete="new-password" id="password" name="password" onChange={updateField}
+              placeholder="At least 8 characters" required minLength={8} type="password" value={form.password} />
+            <p className="field-hint">Use at least 8 characters.</p>
+            {error && (
+              <div className="form-error" role="alert">
+                {error}
+              </div>
+            )}
+            <button className="submit-button" disabled={submitting} type="submit">
+              {submitting ? <><span className="spinner" aria-hidden="true" /> Creating account…</> : 'Sign Up'}
+            </button>
+          </form>
+          <p className="login-prompt">
+            Already a user? <a href="/login">Log in here</a>
+          </p>
+          <p className="terms-note">By signing up, you agree to our terms and privacy policy.</p>
         </div>
       </section>
     </main>
