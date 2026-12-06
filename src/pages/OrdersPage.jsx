@@ -155,6 +155,8 @@ export default function OrdersPage() {
               const fulfillment = String(order.fulfillmentStatus || 'AWAITING_DELIVERY').toUpperCase();
               const isDelivered = fulfillment === 'DELIVERED' || fulfillment === 'CLOSED';
               const discountAmount = Number(order.discountAmount) || 0;
+              const shippingAmount = Number(order.delivery?.shippingAmount) || 0;
+              const finalTotalLabel = isCod ? 'Amount due' : isVerified ? 'Final paid' : 'Order total';
               return (
                 <article className={`order-history-card${isVerified ? '' : ' is-unconfirmed'}`} key={order.id}>
                   <header className="order-history-card-header">
@@ -225,16 +227,19 @@ export default function OrdersPage() {
                     )}
                   </section>
 
-                  {(discountAmount > 0 || order.discountCode) && (
-                    <div className="order-discount-summary">
-                      <span>Subtotal <strong>{formatPrice(order.subtotalAmount)}</strong></span>
-                      <span className="order-discount-line">
-                        Discount{order.discountCode ? ` (${order.discountCode})` : ''}{' '}
-                        <strong>− {formatPrice(discountAmount)}</strong>
-                      </span>
-                      <span>Total <strong>{formatPrice(order.totalAmount)}</strong></span>
-                    </div>
-                  )}
+                  <div className="order-price-summary">
+                    <span>Subtotal <strong>{formatPrice(order.subtotalAmount)}</strong></span>
+                    <span className="order-discount-line">
+                      Discount{order.discountCode ? ` (${order.discountCode})` : ''}{' '}
+                      <strong>− {formatPrice(discountAmount)}</strong>
+                    </span>
+                    {shippingAmount > 0 && (
+                      <span>Shipping <strong>{formatPrice(shippingAmount)}</strong></span>
+                    )}
+                    <span className="order-final-line">
+                      {finalTotalLabel} <strong>{formatPrice(order.totalAmount)}</strong>
+                    </span>
+                  </div>
 
                   {(!order.items || order.items.length === 0) ? (
                     <p className="order-items-pending">

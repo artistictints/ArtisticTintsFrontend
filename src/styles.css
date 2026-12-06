@@ -1989,9 +1989,12 @@ html {
 .checkout-discount-remove { color: #853842; background: #fff0f1; }
 .checkout-discount-note { display: block; margin-top: 7px; color: rgba(41, 51, 92, .64); font-size: 9px; line-height: 1.5; }
 .checkout-summary-discount span, .checkout-summary-discount strong { color: #22634f; }
-.order-discount-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; padding: 12px 24px; border-bottom: 1px solid rgba(41, 51, 92, .1); color: rgba(41, 51, 92, .7); background: #fff; font-size: 10px; }
-.order-discount-summary strong { color: #29335c; font-size: 11px; }
+.order-price-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 14px 24px; border-bottom: 1px solid rgba(41, 51, 92, .1); color: rgba(41, 51, 92, .7); background: #fff; font-size: 11px; }
+.order-price-summary strong { color: #29335c; font-size: 12px; }
 .order-discount-line strong { color: #22634f; }
+.order-final-line { margin-left: auto; padding-left: 22px; border-left: 1px solid rgba(41, 51, 92, .14); font-weight: 700; }
+.order-final-line strong { font-size: 14px; }
+@media (max-width: 650px) { .order-final-line { width: 100%; margin-left: 0; padding-left: 0; border-left: 0; } }
 .admin-order-discount { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; padding: 8px 12px; border-radius: 5px; color: rgba(41, 51, 92, .7); background: #f6fbff; font-size: 10px; }
 .admin-order-discount strong { color: #22634f; }
 .checkout-pay-button { width: 100%; min-height: 45px; margin-top: 18px; border: 0; border-radius: 5px; color: #fff; background: #29335c; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
