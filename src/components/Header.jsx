@@ -15,7 +15,6 @@ const navigation = [
   { href: '/products', label: 'Collection' },
   { href: '/cart', label: 'My Cart' },
   { href: '/orders', label: 'My Orders' },
-  { href: '/addresses', label: 'Delivery Address' },
 ];
 
 export default function Header({ username, onLogout }) {
