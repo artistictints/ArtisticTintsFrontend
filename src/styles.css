@@ -3919,3 +3919,9 @@ html[data-theme="dark"] .customer-shop .collection-section .collection-heading--
   background: #eef0f5;
   border-color: #c4c9d6;
 }
+
+
+/* Contact details remain in the footer; keep the menu bar focused on navigation. */
+.shop-menu-contact {
+  display: none !important;
+}
