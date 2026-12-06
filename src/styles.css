@@ -3928,17 +3928,8 @@ html[data-theme="dark"] .customer-shop .collection-section .collection-heading--
 
 
 
-/* Keep the Discover marquee visible and readable in dark mode. */
-html[data-theme="dark"] .customer-shop .shop-marquee {
-  display: block;
-  color: #202943;
-  background: #eef0f5;
-  border-top-color: #c4c9d6;
-  border-bottom-color: #c4c9d6;
-}
+/* Preserve the original marquee band and sparkles; darken only its text. */
+html[data-theme="dark"] .customer-shop .shop-marquee,
 html[data-theme="dark"] .customer-shop .marquee-group span {
   color: #202943;
-}
-html[data-theme="dark"] .customer-shop .marquee-group span::after {
-  color: #40517f;
 }
