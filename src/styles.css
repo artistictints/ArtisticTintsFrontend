@@ -3784,3 +3784,40 @@ html[data-theme="dark"] .customer-shop .hero-note :where(
 html[data-theme="dark"] .customer-shop .hero-note .hero-note-list li > span {
   color: #ffffff;
 }
+
+
+/* Dark copy for every storefront surface that intentionally stays light. */
+html[data-theme="dark"] .customer-shop :where(
+  .hero-note, .hero-product-chip, .category-sidebar,
+  .catalog-pagination button:not(.is-active), .product-detail-add,
+  .cart-clear-button, .contact-feedback, .order-history-card-header,
+  .order-items-table th, .order-payment-notice.is-success,
+  .order-payment-notice.is-pending, .order-status-badge,
+  .checkout-delivery-note, .upi-qr-frame, .address-empty,
+  .address-cancel-button, .checkout-discount, .checkout-discount-remove,
+  .orders-note, .cart-empty, .info-contact
+) {
+  color: #29335c;
+}
+html[data-theme="dark"] .customer-shop :where(
+  .hero-note, .hero-product-chip, .category-sidebar,
+  .catalog-pagination button:not(.is-active), .product-detail-add,
+  .cart-clear-button, .contact-feedback, .order-history-card-header,
+  .order-items-table th, .order-payment-notice.is-success,
+  .order-payment-notice.is-pending, .order-status-badge,
+  .checkout-delivery-note, .upi-qr-frame, .address-empty,
+  .address-cancel-button, .checkout-discount, .checkout-discount-remove,
+  .orders-note, .cart-empty, .info-contact
+) :where(h1, h2, h3, h4, p, small, label, strong, span, a, li, dt, dd, th, td, legend, figcaption) {
+  color: #29335c;
+}
+html[data-theme="dark"] .customer-shop .contact-feedback button,
+html[data-theme="dark"] .customer-shop .hero-note-list li > span,
+html[data-theme="dark"] .customer-shop .category-sidebar-nav a.is-active {
+  color: #ffffff;
+}
+html[data-theme="dark"] .customer-shop :where(
+  .cart-clear-button, .checkout-discount-remove, .order-status-badge.is-failed
+) {
+  color: #853842;
+}
