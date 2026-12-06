@@ -18,7 +18,8 @@ function resolveProductImageUrl(value) {
     }
     return imageUrl.href;
   } catch {
-    return `${apiOrigin}/${String(value).replace(/^\\/+/, '')}`;
+    const path = String(value);
+    return `${apiOrigin}${path.startsWith('/') ? path : `/${path}`}`;
   }
 }
 
