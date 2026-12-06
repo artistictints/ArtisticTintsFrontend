@@ -3927,7 +3927,18 @@ html[data-theme="dark"] .customer-shop .collection-section .collection-heading--
 }
 
 
-/* Remove the decorative marquee band from the storefront. */
-.customer-shop .shop-marquee {
-  display: none !important;
+
+/* Keep the Discover marquee visible and readable in dark mode. */
+html[data-theme="dark"] .customer-shop .shop-marquee {
+  display: block;
+  color: #202943;
+  background: #eef0f5;
+  border-top-color: #c4c9d6;
+  border-bottom-color: #c4c9d6;
+}
+html[data-theme="dark"] .customer-shop .marquee-group span {
+  color: #202943;
+}
+html[data-theme="dark"] .customer-shop .marquee-group span::after {
+  color: #40517f;
 }
