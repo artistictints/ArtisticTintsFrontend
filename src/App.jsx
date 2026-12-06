@@ -17,8 +17,11 @@ import ProductDetailPage from './pages/ProductDetailPage.jsx';
 import CheckoutPage from './pages/CheckoutPage.jsx';
 import AddressesPage from './pages/AddressesPage.jsx';
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL
   || `${window.location.protocol}//${window.location.hostname}:8082`;
+const apiBaseUrl = window.location.hostname === 'artistic-tints-web.onrender.com'
+  ? window.location.origin
+  : configuredApiBaseUrl;
 
 const mobileDevicePattern = /Android|webOS|iPhone|iPad|iPod|BlackBerry|Windows Phone|Mobile/i;
 
@@ -233,7 +236,8 @@ function LoginPage({ admin = false }) {
 
     try {
       const loginEndpoint = admin ? '/admin/auth/login' : '/api/auth/login';
-      const response = await fetch(`${apiBaseUrl}${loginEndpoint}`, {
+      const loginBaseUrl = admin ? apiBaseUrl : customerApiBaseUrl;
+      const response = await fetch(`${loginBaseUrl}${loginEndpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
