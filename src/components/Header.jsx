@@ -25,8 +25,7 @@ export default function Header({ username, onLogout }) {
   const [currentHash, setCurrentHash] = useState(window.location.hash);
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('artistic-tints-theme')
-        || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      return localStorage.getItem('artistic-tints-theme-choice') || 'light';
     } catch {
       return 'light';
     }
@@ -35,7 +34,7 @@ export default function Header({ username, onLogout }) {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem('artistic-tints-theme', theme); } catch { /* Theme still works for this visit. */ }
+    try { localStorage.setItem('artistic-tints-theme-choice', theme); } catch { /* Theme still works for this visit. */ }
   }, [theme]);
 
   useEffect(() => {
