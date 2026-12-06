@@ -3913,11 +3913,21 @@ html[data-theme="dark"] .customer-shop .category-page-section .collection-headin
 }
 
 
-/* Discover's sortable collection intro is a separate light panel. */
+/* Blend the Discover collection intro into the dark background on one line. */
 html[data-theme="dark"] .customer-shop .collection-section .collection-heading--sortable > p {
-  color: #202943;
-  background: #eef0f5;
-  border-color: #c4c9d6;
+  max-width: none;
+  padding: 0;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  html[data-theme="dark"] .customer-shop .collection-section .collection-heading--sortable > p {
+    max-width: 100%;
+    white-space: normal;
+  }
 }
 
 
