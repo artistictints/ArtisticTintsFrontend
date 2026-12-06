@@ -4,8 +4,11 @@ import Footer from '../components/Footer.jsx';
 import { shopRequest } from '../api/shopApi.js';
 import { notifyCartChanged } from '../api/cartEvents.js';
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL
   || `${window.location.protocol}//${window.location.hostname}:8082`;
+const apiBaseUrl = window.location.hostname === 'artistic-tints-web.onrender.com'
+  ? window.location.origin
+  : configuredApiBaseUrl;
 
 function formatPrice(price) {
   const amount = Number(price);
