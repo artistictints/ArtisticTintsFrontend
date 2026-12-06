@@ -8,6 +8,20 @@ const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
   || `${window.location.protocol}//${window.location.hostname}:8082`;
 const PAGE_SIZE = 20;
 
+function resolveProductImageUrl(value) {
+  if (!value) return '';
+  const apiOrigin = new URL(apiBaseUrl, window.location.origin).origin;
+  try {
+    const imageUrl = new URL(value, apiOrigin);
+    if (['localhost', '127.0.0.1', '0.0.0.0'].includes(imageUrl.hostname)) {
+      return `${apiOrigin}${imageUrl.pathname}${imageUrl.search}${imageUrl.hash}`;
+    }
+    return imageUrl.href;
+  } catch {
+    return `${apiOrigin}/${String(value).replace(/^\\/+/, '')}`;
+  }
+}
+
 function formatPrice(price) {
   const amount = Number(price);
   return `₹${Number.isFinite(amount) ? amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : price}`;
@@ -142,9 +156,23 @@ export default function ProductList({ selectedCategory, onUsername, searchTerm =
                 onPointerLeave={handleCardLeave} onPointerMove={handleCardMove}>
                 <a className="product-card-link" href={`/products/${product.id}`} aria-label={`View ${product.name} details`}>
                   <div className="product-image-wrap">
-                    {product.imageUrls?.[0]
-                      ? <img src={product.imageUrls[0].startsWith('http') ? product.imageUrls[0] : `${apiBaseUrl}${product.imageUrls[0]}`} alt={product.name} loading="lazy" />
-                      : <div className={`product-image-placeholder placeholder-${index % 3}`} aria-hidden="true">AT</div>}
+                    {product.imageUrls?.[0] ? (
+                      <>
+                        <img
+                          src={resolveProductImageUrl(product.imageUrls[0])}
+                          alt={product.name}
+                          loading="lazy"
+                          decoding="async"
+                          onError={(event) => {
+                            event.currentTarget.hidden = true;
+                            event.currentTarget.nextElementSibling?.removeAttribute('hidden');
+                          }}
+                        />
+                        <div className={`product-image-placeholder placeholder-${index % 3}`} hidden aria-hidden="true">AT</div>
+                      </>
+                    ) : (
+                      <div className={`product-image-placeholder placeholder-${index % 3}`} aria-hidden="true">AT</div>
+                    )}
                     <span className="product-category">{product.categoryName}</span>
                   </div>
                   <div className="product-details">
