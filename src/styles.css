@@ -3567,3 +3567,17 @@ html[data-theme="dark"] .theme-toggle { color: #f8d98b; background: #292e3b; }
   .header-actions { gap: 2px; }
   .product-grid { gap: 18px 9px; }
 }
+
+/* Keep all navigation visible on phone screens without sideways scrolling. */
+@media (max-width: 640px) {
+  html, body, #root, .customer-shop { width: 100%; max-width: 100%; overflow-x: clip; }
+  .shop-menu-bar-inner { padding-inline: 10px; }
+  .shop-menu-nav { min-width: 0; flex-wrap: wrap; justify-content: center; overflow: visible; }
+  .shop-menu-nav a { padding: 7px 9px; font-size: 11px; }
+}
+@media (max-width: 380px) {
+  .shop-header-inner { width: calc(100% - 20px); }
+  .shop-menu-nav a { padding: 6px 7px; font-size: 10px; }
+  .theme-toggle { width: 36px; padding: 0; font-size: 0; }
+  .theme-toggle span { font-size: 17px; }
+}
