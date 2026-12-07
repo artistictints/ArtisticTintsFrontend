@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { shopRequest } from '../api/shopApi.js';
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
   || `${window.location.protocol}//${window.location.hostname}:8082`;
@@ -47,11 +48,7 @@ export default function HeroProductShowcase() {
 
   useEffect(() => {
     let active = true;
-    fetch(`${apiBaseUrl}/api/products`)
-      .then(async (response) => {
-        if (!response.ok) throw new Error('Catalog unavailable');
-        return response.json();
-      })
+    shopRequest('/api/products')
       .then((result) => {
         if (!active) return;
         const withImages = (result.products || [])
@@ -74,7 +71,7 @@ export default function HeroProductShowcase() {
       </div>
       <div className="hero-product-feature">
         <div className="hero-product-image">
-          <img src={imageSource(product.imageUrls[0])} alt={product.name} />
+          <img src={imageSource(product.imageUrls[0])} alt={product.name} loading="eager" fetchPriority="high" />
         </div>
         <div className="hero-product-copy">
           <strong>{product.name}</strong>
