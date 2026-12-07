@@ -3949,3 +3949,10 @@ html[data-theme="dark"] .customer-shop .marquee-group span {
 html[data-theme="dark"] .customer-shop .marquee-group span::after {
   color: #40517f;
 }
+
+
+/* The account banner's pale primary button needs dark copy, including its arrow. */
+html[data-theme="dark"] .customer-shop .account-cta .account-cta-primary,
+html[data-theme="dark"] .customer-shop .account-cta .account-cta-primary :where(span, svg) {
+  color: #202943;
+}
