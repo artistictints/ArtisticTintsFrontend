@@ -4,8 +4,11 @@ import { notifyCartChanged } from '../api/cartEvents.js';
 import { resetCardTilt, trackCardTilt } from '../utils/interactions.js';
 import { filterProducts } from '../utils/catalogSearch.js';
 
+const isLocalApiHost = ['localhost', '127.0.0.1', '0.0.0.0'].includes(window.location.hostname);
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
-  || `${window.location.protocol}//${window.location.hostname}:8082`;
+  || (isLocalApiHost
+    ? `${window.location.protocol}//${window.location.hostname}:8082`
+    : 'https://artistic-tints-api.onrender.com');
 const PAGE_SIZE = 20;
 
 function resolveProductImageUrl(value) {
