@@ -3993,3 +3993,13 @@ html[data-theme="dark"] .customer-shop .shop-menu-nav a.is-active,
 html[data-theme="dark"] .customer-shop .shop-menu-nav a.is-active :where(*) {
   color: #11131a;
 }
+
+
+html[data-theme="dark"] .customer-shop .customer-search-form button {
+  color: #11131a;
+  background-color: #eceaf4;
+}
+html[data-theme="dark"] .customer-shop .customer-search-form button:hover {
+  color: #11131a;
+  background-color: #dce5ff;
+}
