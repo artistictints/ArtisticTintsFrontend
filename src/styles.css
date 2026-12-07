@@ -3978,3 +3978,18 @@ html[data-theme="dark"] .customer-shop .catalog-pagination button:not(.is-active
   background-color: #eef0f5;
   border-color: #c4c9d6;
 }
+
+
+/* Keep nested header labels aligned with their dark-mode control colors. */
+html[data-theme="dark"] .customer-shop .customer-search-form button,
+html[data-theme="dark"] .customer-shop .customer-search-form button :where(*) {
+  color: #11131a;
+}
+html[data-theme="dark"] .customer-shop .shop-menu-nav a:not(.is-active),
+html[data-theme="dark"] .customer-shop .shop-menu-nav a:not(.is-active) :where(*) {
+  color: #ffffff;
+}
+html[data-theme="dark"] .customer-shop .shop-menu-nav a.is-active,
+html[data-theme="dark"] .customer-shop .shop-menu-nav a.is-active :where(*) {
+  color: #11131a;
+}
