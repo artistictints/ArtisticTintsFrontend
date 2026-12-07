@@ -57,7 +57,7 @@ export default function CategoryNavigation({ selectedCategory, onSelect, onDefau
           onDefaultCategory('');
         }
       });
-  }, [onDefaultCategory, onSelect, selectedCategory]);
+  }, [onDefaultCategory, onSelect]);
 
   return (
     <>
