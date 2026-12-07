@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { shopRequest } from '../api/shopApi.js';
 
 const CATEGORY_CACHE_KEY = 'artistic-tints:categories:v1';
@@ -28,6 +28,8 @@ function readCachedCategories() {
 export default function CategoryNavigation({ selectedCategory, onSelect, onDefaultCategory }) {
   const [categories, setCategories] = useState(() => readCachedCategories() || []);
   const [error, setError] = useState('');
+  const selectedCategoryRef = useRef(selectedCategory);
+  selectedCategoryRef.current = selectedCategory;
 
   useEffect(() => {
     const cachedCategories = readCachedCategories();
@@ -45,7 +47,7 @@ export default function CategoryNavigation({ selectedCategory, onSelect, onDefau
         } catch {
           // Keep browsing normally when session storage is unavailable.
         }
-        if (selectedCategory && !nextCategories.some((category) => category.name === selectedCategory)) {
+        if (selectedCategoryRef.current && !nextCategories.some((category) => category.name === selectedCategoryRef.current)) {
           onSelect('');
         } else {
           onDefaultCategory(nextCategories[0]?.name || '');
