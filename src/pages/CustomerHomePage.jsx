@@ -21,6 +21,7 @@ export default function CustomerHomePage() {
   const [sortBy, setSortBy] = useState('featured');
   const [username, setUsername] = useState('');
   const [error, setError] = useState('');
+  const [couponCopied, setCouponCopied] = useState(false);
 
   const setDefaultCategory = useCallback((firstCategory) => {
     setCategory((current) => current === null ? firstCategory : current);
@@ -34,6 +35,15 @@ export default function CustomerHomePage() {
     window.history.replaceState({}, '', '/customerhome');
   }, []);
   const rememberUsername = useCallback((value) => setUsername(value), []);
+  const copyCoupon = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText('ARTISTIC');
+      setCouponCopied(true);
+      window.setTimeout(() => setCouponCopied(false), 2200);
+    } catch {
+      setCouponCopied(false);
+    }
+  }, []);
   const logout = useCallback(async () => {
     try {
       const response = await fetch(`${apiBaseUrl}/api/auth/logout`, { method: 'POST', credentials: 'include' });
@@ -81,6 +91,22 @@ export default function CustomerHomePage() {
             ))}
           </div>
         </div>
+
+        <section className="welcome-coupon" aria-labelledby="welcome-coupon-title" data-reveal>
+          <div className="welcome-coupon-copy">
+            <span className="shop-eyebrow">WELCOME COUPON</span>
+            <h2 id="welcome-coupon-title">A little something for your first order.</h2>
+            <p>Save on your first Artistic Tints find. Apply the code at checkout and the discount comes straight off your product subtotal.</p>
+          </div>
+          <div className="welcome-coupon-ticket">
+            <span className="welcome-coupon-label">Discount code</span>
+            <button type="button" className="welcome-coupon-code" onClick={copyCoupon} aria-label="Copy discount code ARTISTIC">
+              <strong>ARTISTIC</strong>
+              <small>{couponCopied ? 'Copied!' : 'Click to copy'}</small>
+            </button>
+            <span className="welcome-coupon-terms">₹50 off when your subtotal is ₹500 or more</span>
+          </div>
+        </section>
 
         <section className="collection-section" id="collection" aria-labelledby="collection-title">
           <div className="collection-heading collection-heading--sortable">
