@@ -4,7 +4,8 @@ const apiBaseUrl = ['localhost', '127.0.0.1'].includes(window.location.hostname)
   ? configuredApiBaseUrl
   : window.location.origin;
 
-const READ_RETRY_DELAYS_MS = [0, 3000, 7000, 12000, 18000, 24000];
+// A free Render Java API can need about two minutes to cold-start. Keep safe reads alive long enough for that wake-up.
+const READ_RETRY_DELAYS_MS = [0, 5000, 10000, 15000, 20000, 25000, 30000, 30000, 30000];
 const RETRYABLE_GATEWAY_STATUSES = new Set([502, 503, 504]);
 
 async function fetchShopRequest(url, options) {
