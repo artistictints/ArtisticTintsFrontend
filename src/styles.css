@@ -4003,3 +4003,66 @@ html[data-theme="dark"] .customer-shop .customer-search-form button:hover {
   color: #11131a;
   background-color: #dce5ff;
 }
+
+
+/* My Cart: retain clear text on the dark canvas and give empty state a light card. */
+html[data-theme="dark"] .customer-shop .cart-page-main .cart-line-info,
+html[data-theme="dark"] .customer-shop .cart-page-main .cart-line-info :where(h2, p, span, strong),
+html[data-theme="dark"] .customer-shop .cart-page-main .cart-line-end,
+html[data-theme="dark"] .customer-shop .cart-page-main .cart-grand-total,
+html[data-theme="dark"] .customer-shop .cart-page-main .cart-summary,
+html[data-theme="dark"] .customer-shop .cart-page-main .cart-summary :where(span, strong) {
+  color: var(--ink);
+}
+html[data-theme="dark"] .customer-shop .cart-page-main .cart-summary .summary-muted {
+  color: var(--ink-70);
+}
+html[data-theme="dark"] .customer-shop .cart-page-main .cart-quantity-control {
+  color: var(--ink);
+  background-color: var(--surface);
+  border-color: var(--line);
+}
+html[data-theme="dark"] .customer-shop .cart-page-main .cart-quantity-control button,
+html[data-theme="dark"] .customer-shop .cart-page-main .cart-remove-button {
+  color: var(--ink);
+}
+html[data-theme="dark"] .customer-shop .cart-page-main .cart-empty {
+  color: #202943;
+  background-color: #eef0f5;
+  border-color: #c4c9d6;
+}
+html[data-theme="dark"] .customer-shop .cart-page-main .cart-empty :where(h2, p, span, a) {
+  color: #202943;
+}
+html[data-theme="dark"] .customer-shop .cart-page-main .cart-empty .admin-new-product {
+  color: #11131a;
+  background-color: #c5d4fb;
+}
+
+/* My Orders: use dark text on the light order-detail panels in dark mode. */
+html[data-theme="dark"] .customer-shop .order-history-card-header,
+html[data-theme="dark"] .customer-shop .order-delivery-panel,
+html[data-theme="dark"] .customer-shop .order-payment-panel,
+html[data-theme="dark"] .customer-shop .order-price-summary,
+html[data-theme="dark"] .customer-shop .order-items-pending,
+html[data-theme="dark"] .customer-shop .order-items-table {
+  color: #202943;
+  background-color: #eef0f5;
+  border-color: #c4c9d6;
+}
+html[data-theme="dark"] .customer-shop .order-history-card-header :where(
+  h2, span, strong, small, a, div
+),
+html[data-theme="dark"] .customer-shop .order-delivery-panel :where(
+  h2, p, span, strong, small, a, div
+),
+html[data-theme="dark"] .customer-shop .order-payment-panel :where(
+  h2, p, span, strong, small, a, div
+),
+html[data-theme="dark"] .customer-shop .order-price-summary :where(
+  span, strong, p
+),
+html[data-theme="dark"] .customer-shop .order-items-pending,
+html[data-theme="dark"] .customer-shop .order-items-table :where(th, td, strong, span, p) {
+  color: #202943;
+}
