@@ -10,6 +10,44 @@ const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
     ? `${window.location.protocol}//${window.location.hostname}:8082`
     : 'https://artistic-tints-api.onrender.com');
 const PAGE_SIZE = 20;
+const CATALOG_CACHE_PREFIX = 'artistic-tints:products:v1:';
+const CATALOG_CACHE_MAX_AGE_MS = 12 * 60 * 60 * 1000;
+const RETIRED_CATEGORY_NAMES = new Set([
+  'art prints',
+  'creative stationeries',
+  'handmade decor',
+  'wearable art',
+]);
+
+function readCachedProducts(category) {
+  try {
+    const cacheKey = `${CATALOG_CACHE_PREFIX}${encodeURIComponent(category || '*')}`;
+    const cached = JSON.parse(window.sessionStorage.getItem(cacheKey) || 'null');
+    if (!cached || Date.now() - cached.savedAt > CATALOG_CACHE_MAX_AGE_MS || !Array.isArray(cached.products)) {
+      return null;
+    }
+    return cached.products.filter((product) => !RETIRED_CATEGORY_NAMES.has(
+      String(product.categoryName || '').trim().toLowerCase(),
+    ));
+  } catch {
+    return null;
+  }
+}
+
+function saveCachedProducts(category, products) {
+  try {
+    const cacheKey = `${CATALOG_CACHE_PREFIX}${encodeURIComponent(category || '*')}`;
+    const visibleProducts = (Array.isArray(products) ? products : []).filter((product) => !RETIRED_CATEGORY_NAMES.has(
+      String(product.categoryName || '').trim().toLowerCase(),
+    ));
+    window.sessionStorage.setItem(cacheKey, JSON.stringify({
+      savedAt: Date.now(),
+      products: visibleProducts,
+    }));
+  } catch {
+    // Keep browsing normally when session storage is unavailable.
+  }
+}
 
 function resolveProductImageUrl(value) {
   if (!value) return '';
@@ -42,7 +80,14 @@ export default function ProductList({ selectedCategory, onUsername, searchTerm =
   useEffect(() => {
     if (selectedCategory === null) return undefined;
     let active = true;
-    setLoading(true);
+    const cachedProducts = readCachedProducts(selectedCategory);
+    if (cachedProducts) {
+      setProducts(cachedProducts);
+      setLoading(false);
+    } else {
+      setProducts([]);
+      setLoading(true);
+    }
     setError('');
     const query = selectedCategory ? `?category=${encodeURIComponent(selectedCategory)}` : '';
 
@@ -50,9 +95,11 @@ export default function ProductList({ selectedCategory, onUsername, searchTerm =
       .then((result) => {
         if (!active) return;
         onUsername(result.username || '');
-        setProducts(result.products || []);
+        const nextProducts = result.products || [];
+        setProducts(nextProducts);
+        saveCachedProducts(selectedCategory, nextProducts);
       })
-      .catch((requestError) => { if (active) setError(requestError.message); })
+      .catch((requestError) => { if (active && !cachedProducts) setError(requestError.message); })
       .finally(() => { if (active) setLoading(false); });
 
     return () => { active = false; };
