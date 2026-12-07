@@ -3956,3 +3956,25 @@ html[data-theme="dark"] .customer-shop .account-cta .account-cta-primary,
 html[data-theme="dark"] .customer-shop .account-cta .account-cta-primary :where(span, svg) {
   color: #202943;
 }
+
+
+/* Collection page: pair the light category and pagination surfaces with dark text. */
+html[data-theme="dark"] .customer-shop .category-sidebar {
+  color: #202943;
+  background-color: #eef0f5;
+  border-color: #c4c9d6;
+}
+html[data-theme="dark"] .customer-shop .category-sidebar :where(
+  .shop-eyebrow, a:not(.is-active)
+) {
+  color: #202943;
+}
+html[data-theme="dark"] .customer-shop .category-sidebar-nav a.is-active {
+  color: #11131a;
+  background-color: #c5d4fb;
+}
+html[data-theme="dark"] .customer-shop .catalog-pagination button:not(.is-active) {
+  color: #202943;
+  background-color: #eef0f5;
+  border-color: #c4c9d6;
+}
