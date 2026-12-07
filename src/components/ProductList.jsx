@@ -165,7 +165,8 @@ export default function ProductList({ selectedCategory, onUsername, searchTerm =
                         <img
                           src={resolveProductImageUrl(product.imageUrls[0])}
                           alt={product.name}
-                          loading="lazy"
+                          loading={index < 4 ? 'eager' : 'lazy'}
+                          fetchPriority={index < 2 ? 'high' : 'auto'}
                           decoding="async"
                           onError={(event) => {
                             event.currentTarget.hidden = true;
