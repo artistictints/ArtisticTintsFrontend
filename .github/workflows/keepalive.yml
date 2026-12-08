@@ -5,9 +5,9 @@ name: Keep API awake
 # The repository is public, so these runs do not consume paid Actions minutes.
 on:
   schedule:
-    # Every 10 minutes. GitHub can delay scheduled runs, so each run pings
-    # several times over ~8 minutes to absorb that delay.
-    - cron: '*/10 * * * *'
+    # Every 5 minutes, the shortest interval GitHub supports. Runs stay short so
+    # they never overlap, which makes the scheduler more likely to run each one.
+    - cron: '*/5 * * * *'
   workflow_dispatch:
   push:
     paths:
@@ -15,26 +15,19 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: api-keepalive
-  cancel-in-progress: false
-
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 5
     steps:
       - name: Wake the catalog API
         run: |
           url='https://artistic-tints-api.onrender.com/api/products'
-          woke=0
           for attempt in 1 2 3; do
-            code=$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 55 "$url" || true)
+            code=$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 45 "$url" || true)
             echo "Attempt $attempt: HTTP ${code:-000}"
-            case "$code" in 2*) woke=1 ;; esac
-            if [ "$attempt" -lt 3 ]; then sleep 240; fi
+            case "$code" in 2*) exit 0 ;; esac
+            sleep 10
           done
-          if [ "$woke" -ne 1 ]; then
-            echo "The API never returned a 2xx response." >&2
-            exit 1
-          fi
+          echo "The API never returned a 2xx response." >&2
+          exit 1
