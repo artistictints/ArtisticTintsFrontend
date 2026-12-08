@@ -1,0 +1,34 @@
+name: Keep API awake
+
+# Render's free web service sleeps after 15 quiet minutes. This workflow keeps
+# the catalog API warm around the clock so customers never land on a cold start.
+# The repository is public, so these runs do not consume paid Actions minutes.
+on:
+  schedule:
+    # Every 10 minutes. GitHub can delay scheduled runs, so each run pings
+    # several times over ~8 minutes to absorb that delay.
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/keepalive.yml'
+
+permissions: {}
+
+concurrency:
+  group: api-keepalive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Wake the catalog API
+        run: |
+          url='https://artistic-tints-api.onrender.com/api/products'
+          for attempt in 1 2 3; do
+            code=$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 55 "$url" || true)
+            echo "Attempt $attempt: HTTP ${code:-000}"
+            if [ "$attempt" -lt 3 ]; then sleep 240; fi
+          done
