@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { shopRequest } from '../api/shopApi.js';
 
 const CATEGORY_CACHE_KEY = 'artistic-tints:categories:v1';
-const CATALOG_CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+const CATALOG_CACHE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 const RETIRED_CATEGORIES = new Set([
   'art prints',
   'creative stationeries',
