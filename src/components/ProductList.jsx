@@ -11,7 +11,8 @@ const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
     : 'https://artistic-tints-api.onrender.com');
 const PAGE_SIZE = 20;
 const CATALOG_CACHE_PREFIX = 'artistic-tints:products:v1:';
-const CATALOG_CACHE_MAX_AGE_MS = 12 * 60 * 60 * 1000;
+const CATALOG_CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+const SLOW_WAKE_HINT_MS = 9000;
 const RETIRED_CATEGORY_NAMES = new Set([
   'art prints',
   'creative stationeries',
@@ -22,7 +23,7 @@ const RETIRED_CATEGORY_NAMES = new Set([
 function readCachedProducts(category) {
   try {
     const cacheKey = `${CATALOG_CACHE_PREFIX}${encodeURIComponent(category || '*')}`;
-    const cached = JSON.parse(window.sessionStorage.getItem(cacheKey) || 'null');
+    const cached = JSON.parse(window.localStorage.getItem(cacheKey) || 'null');
     if (!cached || Date.now() - cached.savedAt > CATALOG_CACHE_MAX_AGE_MS || !Array.isArray(cached.products)) {
       return null;
     }
@@ -40,12 +41,12 @@ function saveCachedProducts(category, products) {
     const visibleProducts = (Array.isArray(products) ? products : []).filter((product) => !RETIRED_CATEGORY_NAMES.has(
       String(product.categoryName || '').trim().toLowerCase(),
     ));
-    window.sessionStorage.setItem(cacheKey, JSON.stringify({
+    window.localStorage.setItem(cacheKey, JSON.stringify({
       savedAt: Date.now(),
       products: visibleProducts,
     }));
   } catch {
-    // Keep browsing normally when session storage is unavailable.
+    // Keep browsing normally when local storage is unavailable.
   }
 }
 
@@ -76,6 +77,8 @@ export default function ProductList({ selectedCategory, onUsername, searchTerm =
   const [feedback, setFeedback] = useState(null);
   const [error, setError] = useState('');
   const [page, setPage] = useState(1);
+  const [isSlow, setIsSlow] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     if (selectedCategory === null) return undefined;
@@ -100,10 +103,30 @@ export default function ProductList({ selectedCategory, onUsername, searchTerm =
         saveCachedProducts(selectedCategory, nextProducts);
       })
       .catch((requestError) => { if (active && !cachedProducts) setError(requestError.message); })
-      .finally(() => { if (active) setLoading(false); });
+      .finally(() => {
+        if (!active) return;
+        setLoading(false);
+      });
 
-    return () => { active = false; };
-  }, [selectedCategory, onUsername]);
+    return () => {
+      active = false;
+    };
+  }, [selectedCategory, onUsername, reloadKey]);
+
+  useEffect(() => {
+    if (!loading) {
+      setIsSlow(false);
+      return undefined;
+    }
+    const slowTimer = window.setTimeout(() => setIsSlow(true), SLOW_WAKE_HINT_MS);
+    return () => window.clearTimeout(slowTimer);
+  }, [loading, reloadKey, selectedCategory]);
+
+  function retryLoad() {
+    setError('');
+    setLoading(true);
+    setReloadKey((value) => value + 1);
+  }
 
   async function addToCart(product) {
     setAddingProductId(product.id);
@@ -177,10 +200,24 @@ export default function ProductList({ selectedCategory, onUsername, searchTerm =
   }
 
   if (selectedCategory === null || loading) {
-    return <div className="catalog-state" role="status"><span className="shop-spinner" />Finding lovely things…</div>;
+    return (
+      <div className="catalog-state catalog-state--loading" role="status">
+        <span className="shop-spinner" />
+        <span>{isSlow
+          ? 'Waking up the shop… the first visit after a quiet spell can take a minute or two.'
+          : 'Finding lovely things…'}</span>
+      </div>
+    );
   }
 
-  if (error) return <div className="shop-alert" role="alert">{error}</div>;
+  if (error) {
+    return (
+      <div className="shop-alert shop-alert--retry" role="alert">
+        <p>{error}</p>
+        <button type="button" onClick={retryLoad}>Try again</button>
+      </div>
+    );
+  }
 
   return (
     <>

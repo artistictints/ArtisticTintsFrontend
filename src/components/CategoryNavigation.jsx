@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { shopRequest } from '../api/shopApi.js';
 
 const CATEGORY_CACHE_KEY = 'artistic-tints:categories:v1';
-const CATALOG_CACHE_MAX_AGE_MS = 12 * 60 * 60 * 1000;
+const CATALOG_CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const RETIRED_CATEGORIES = new Set([
   'art prints',
   'creative stationeries',
@@ -17,7 +17,7 @@ function visibleCategories(categories) {
 
 function readCachedCategories() {
   try {
-    const cached = JSON.parse(window.sessionStorage.getItem(CATEGORY_CACHE_KEY) || 'null');
+    const cached = JSON.parse(window.localStorage.getItem(CATEGORY_CACHE_KEY) || 'null');
     if (!cached || Date.now() - cached.savedAt > CATALOG_CACHE_MAX_AGE_MS) return null;
     return visibleCategories(cached.categories);
   } catch {
@@ -40,12 +40,12 @@ export default function CategoryNavigation({ selectedCategory, onSelect, onDefau
         const nextCategories = visibleCategories(result);
         setCategories(nextCategories);
         try {
-          window.sessionStorage.setItem(CATEGORY_CACHE_KEY, JSON.stringify({
+          window.localStorage.setItem(CATEGORY_CACHE_KEY, JSON.stringify({
             savedAt: Date.now(),
             categories: nextCategories,
           }));
         } catch {
-          // Keep browsing normally when session storage is unavailable.
+          // Keep browsing normally when local storage is unavailable.
         }
         if (selectedCategoryRef.current && !nextCategories.some((category) => category.name === selectedCategoryRef.current)) {
           onSelect('');

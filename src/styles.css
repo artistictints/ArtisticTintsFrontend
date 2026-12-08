@@ -979,6 +979,11 @@ a {
 .catalog-state { min-height: 190px; display: flex; align-items: center; justify-content: center; gap: 12px; color: rgba(41,51,92,.7); font-size: 13px; }
 .shop-spinner { width: 17px; height: 17px; border: 2px solid rgba(41,51,92,.18); border-top-color: var(--shop-navy); border-radius: 50%; animation: spin .7s linear infinite; }
 .shop-alert { margin: 20px 0; padding: 14px 17px; border-left: 3px solid var(--shop-navy); color: var(--shop-navy); background: var(--shop-blue); font-size: 12px; }
+.shop-alert--retry { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.shop-alert--retry p { margin: 0; line-height: 1.6; }
+.shop-alert--retry button { flex: 0 0 auto; padding: 8px 16px; border: 1px solid rgba(41, 51, 92, .28); border-radius: 999px; color: #29335c; background: #ffffff; font: inherit; font-size: 10px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; cursor: pointer; transition: background .2s ease, color .2s ease, transform .2s ease; }
+.shop-alert--retry button:hover { color: #ffffff; background: #29335c; transform: translateY(-1px); }
+.catalog-state--loading span:last-child { max-width: 440px; line-height: 1.6; text-align: center; }
 .shop-about { padding: 64px 24px 70px; text-align: center; }
 .shop-about h2 { margin: 15px 0; font-family: 'Playfair Display', serif; font-size: clamp(34px, 4vw, 48px); font-weight: 500; line-height: 1.13; }
 .shop-about p { max-width: 510px; margin: 0 auto; color: rgba(41,51,92,.7); font-size: 12px; line-height: 1.9; }
