@@ -27,8 +27,14 @@ jobs:
       - name: Wake the catalog API
         run: |
           url='https://artistic-tints-api.onrender.com/api/products'
+          woke=0
           for attempt in 1 2 3; do
             code=$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 55 "$url" || true)
             echo "Attempt $attempt: HTTP ${code:-000}"
+            case "$code" in 2*) woke=1 ;; esac
             if [ "$attempt" -lt 3 ]; then sleep 240; fi
           done
+          if [ "$woke" -ne 1 ]; then
+            echo "The API never returned a 2xx response." >&2
+            exit 1
+          fi
