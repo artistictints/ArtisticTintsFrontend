@@ -11,7 +11,7 @@ const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
     : 'https://artistic-tints-api.onrender.com');
 const PAGE_SIZE = 20;
 const CATALOG_CACHE_PREFIX = 'artistic-tints:products:v1:';
-const CATALOG_CACHE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+const CATALOG_CACHE_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 const SLOW_WAKE_HINT_MS = 9000;
 const RETIRED_CATEGORY_NAMES = new Set([
   'art prints',
