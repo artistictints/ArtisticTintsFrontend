@@ -1,8 +1,28 @@
+const isLocalApiHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL
   || `${window.location.protocol}//${window.location.hostname}:8082`;
-const apiBaseUrl = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+export const apiBaseUrl = isLocalApiHost
   ? configuredApiBaseUrl
   : window.location.origin;
+const imageApiBaseUrl = import.meta.env.VITE_API_BASE_URL
+  || (isLocalApiHost
+    ? `${window.location.protocol}//${window.location.hostname}:8082`
+    : 'https://artistic-tints-api.onrender.com');
+
+export function resolveImageUrl(value) {
+  if (!value) return '';
+  const apiOrigin = new URL(imageApiBaseUrl, window.location.origin).origin;
+  try {
+    const imageUrl = new URL(value, apiOrigin);
+    if (['localhost', '127.0.0.1', '0.0.0.0'].includes(imageUrl.hostname)) {
+      return `${apiOrigin}${imageUrl.pathname}${imageUrl.search}${imageUrl.hash}`;
+    }
+    return imageUrl.href;
+  } catch {
+    const path = String(value);
+    return `${apiOrigin}${path.startsWith('/') ? path : `/${path}`}`;
+  }
+}
 
 // A free Render Java API can need about two minutes to cold-start. Keep safe reads alive long enough for that wake-up.
 const READ_RETRY_DELAYS_MS = [0, 5000, 10000, 15000, 20000, 25000, 30000, 30000, 30000];

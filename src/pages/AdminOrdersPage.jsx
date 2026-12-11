@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import AdminHeader from '../components/AdminHeader.jsx';
-import { adminRequest, apiBaseUrl } from '../api/adminApi.js';
+import { adminRequest } from '../api/adminApi.js';
+import { resolveImageUrl } from '../api/shopApi.js';
 
 function formatMoney(value) {
   return new Intl.NumberFormat('en-IN', { currency: 'INR', style: 'currency' })
@@ -13,10 +14,6 @@ function formatDate(value) {
   return date.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 }
 
-function imageSource(url) {
-  if (!url) return '';
-  return /^https?:\/\//i.test(url) ? url : `${apiBaseUrl}${url}`;
-}
 
 function fulfillmentLabel(order) {
   if (String(order.status).toUpperCase() !== 'SUCCESS') return '';
@@ -125,8 +122,8 @@ function OrderCard({ order, section, busy, onAction }) {
           <div className="admin-upi-review-body">
             <div className="admin-upi-proof">
               {order.upiScreenshotUrl ? (
-                <a href={imageSource(order.upiScreenshotUrl)} rel="noreferrer" target="_blank">
-                  <img alt={`UPI payment screenshot for order ${order.id}`} src={imageSource(order.upiScreenshotUrl)} />
+                <a href={resolveImageUrl(order.upiScreenshotUrl)} rel="noreferrer" target="_blank">
+                  <img alt={`UPI payment screenshot for order ${order.id}`} src={resolveImageUrl(order.upiScreenshotUrl)} />
                   <span>Open full screenshot</span>
                 </a>
               ) : (
@@ -180,7 +177,7 @@ function OrderCard({ order, section, busy, onAction }) {
             <span className="admin-order-item-name">
               <span className="admin-order-item-image">
                 {item.imageUrl
-                  ? <img src={imageSource(item.imageUrl)} alt="" loading="lazy" />
+                  ? <img src={resolveImageUrl(item.imageUrl)} alt="" loading="lazy" />
                   : <span aria-hidden="true">AT</span>}
               </span>
               <span>

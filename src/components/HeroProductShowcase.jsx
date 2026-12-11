@@ -1,17 +1,9 @@
 import { useEffect, useState } from 'react';
-import { shopRequest } from '../api/shopApi.js';
-
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
-  || `${window.location.protocol}//${window.location.hostname}:8082`;
+import { resolveImageUrl, shopRequest } from '../api/shopApi.js';
 
 function formatPrice(price) {
   const amount = Number(price);
   return `₹${Number.isFinite(amount) ? amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : price}`;
-}
-
-function imageSource(url) {
-  if (!url) return '';
-  return /^https?:\/\//i.test(url) ? url : `${apiBaseUrl}${url}`;
 }
 
 function WhyArtisticTints() {
@@ -71,7 +63,7 @@ export default function HeroProductShowcase() {
       </div>
       <div className="hero-product-feature">
         <div className="hero-product-image">
-          <img src={imageSource(product.imageUrls[0])} alt={product.name} loading="eager" fetchPriority="high" />
+          <img src={resolveImageUrl(product.imageUrls[0])} alt={product.name} loading="eager" fetchPriority="high" />
         </div>
         <div className="hero-product-copy">
           <strong>{product.name}</strong>

@@ -1,20 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { shopRequest } from '../api/shopApi.js';
+import { resolveImageUrl, shopRequest } from '../api/shopApi.js';
 import { filterCategories, filterProducts } from '../utils/catalogSearch.js';
 import { categoryPageHref, findCategoryPage } from '../utils/categoryPages.js';
-
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
-  || `${window.location.protocol}//${window.location.hostname}:8082`;
 
 function formatPrice(value) {
   return new Intl.NumberFormat('en-IN', { currency: 'INR', style: 'currency' })
     .format(Number(value) || 0);
 }
 
-function imageSource(url) {
-  if (!url) return '';
-  return /^https?:\/\//i.test(url) ? url : `${apiBaseUrl}${url}`;
-}
+
 
 export default function CustomerSearch() {
   const [query, setQuery] = useState('');
@@ -133,7 +127,7 @@ export default function CustomerSearch() {
                       key={`product-${product.id}`}>
                       <span className="customer-search-product-image">
                         {product.imageUrls?.[0]
-                          ? <img alt="" src={imageSource(product.imageUrls[0])} />
+                          ? <img alt="" src={resolveImageUrl(product.imageUrls[0])} />
                           : 'AT'}
                       </span>
                       <span className="customer-search-product-copy">

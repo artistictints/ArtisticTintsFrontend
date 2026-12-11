@@ -3,13 +3,13 @@ import AdminHeader from '../components/AdminHeader.jsx';
 import AdminCategoryManager from '../components/AdminCategoryManager.jsx';
 import { ExportExcelForm, ImportProductsForm } from '../components/AdminToolsForms.jsx';
 import { resetCardTilt, trackCardTilt } from '../utils/interactions.js';
+import { resolveImageUrl } from '../api/shopApi.js';
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
   || `${window.location.protocol}//${window.location.hostname}:8082`;
 
 function publicImageUrl(url) {
-  if (!url) return '';
-  return /^https?:\/\//i.test(url) ? url : `${apiBaseUrl}${url}`;
+  return resolveImageUrl(url);
 }
 
 async function adminRequest(path, options = {}) {
@@ -200,7 +200,7 @@ export default function AdminProductsPage() {
             </div>
             <label>Image link<input required maxLength={2048} type="url" value={form.imageUrl} onChange={(event) => setForm({ ...form, imageUrl: event.target.value })} placeholder="https://example.com/artwork.jpg" /><small>Public http:// or https:// link that customers can open.</small></label>
             <label className="admin-file-input">Additional product images<input accept="image/jpeg,image/png,image/webp,image/gif" multiple type="file" onChange={(event) => setImages(Array.from(event.target.files || []))} /><small>JPEG, PNG, WebP or GIF · up to 5 MB each. {images.length ? `${images.length} selected.` : 'Optional uploads.'}</small></label>
-            {selectedProduct?.imageUrls?.length > 0 && <div className="admin-existing-images"><span>Current images</span>{selectedProduct.imageUrls.map((url) => <img key={url} src={url.startsWith('http') ? url : `${apiBaseUrl}${url}`} alt="Current product" />)}</div>}
+            {selectedProduct?.imageUrls?.length > 0 && <div className="admin-existing-images"><span>Current images</span>{selectedProduct.imageUrls.map((url) => <img key={url} src={resolveImageUrl(url)} alt="Current product" />)}</div>}
             <button className="admin-save-button" disabled={saving || categories.length === 0} type="submit">{saving ? 'Saving…' : selectedProduct ? 'Save changes' : 'Create product'}</button>
           </form>
         </section>
@@ -210,7 +210,7 @@ export default function AdminProductsPage() {
           {loading ? <div className="catalog-state"><span className="shop-spinner" />Loading products…</div> : products.length === 0 ? <div className="catalog-state">No products yet. Add your first piece above.</div> :
             <div className="admin-inventory-grid">{products.map((product) => <article className="admin-inventory-card" key={product.id}
               onPointerLeave={resetCardTilt} onPointerMove={trackCardTilt}>
-              <div className="admin-inventory-image">{product.imageUrls?.[0] ? <img src={product.imageUrls[0].startsWith('http') ? product.imageUrls[0] : `${apiBaseUrl}${product.imageUrls[0]}`} alt={product.name} /> : <span>AT</span>}</div>
+              <div className="admin-inventory-image">{product.imageUrls?.[0] ? <img src={resolveImageUrl(product.imageUrls[0])} alt={product.name} /> : <span>AT</span>}</div>
               <div className="admin-inventory-info"><span>{product.categoryName}</span><h3>{product.name}</h3><p>₹{Number(product.price).toLocaleString('en-IN', { minimumFractionDigits: 2 })} · Stock {product.stock}</p><div><button type="button" onClick={() => editProduct(product)}>Edit</button><button className="delete-product-button" type="button" onClick={() => deleteProduct(product)}>Delete</button></div></div>
             </article>)}</div>}
         </section>

@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
-import { shopRequest } from '../api/shopApi.js';
+import { resolveImageUrl, shopRequest } from '../api/shopApi.js';
 import { notifyCartChanged } from '../api/cartEvents.js';
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
-  || `${window.location.protocol}//${window.location.hostname}:8082`;
 
 function formatPrice(value) {
   const amount = Number(value);
@@ -121,7 +119,7 @@ export default function CartPage() {
             !error && <div className="cart-layout">
               <div className="cart-lines">{cart.items.map((item) => (
                 <article className="cart-line" key={item.cartItemId}>
-                  <div className="cart-line-image">{item.imageUrls?.[0] && <img src={item.imageUrls[0].startsWith('http') ? item.imageUrls[0] : `${apiBaseUrl}${item.imageUrls[0]}`} alt={item.productName} />}</div>
+                  <div className="cart-line-image">{item.imageUrls?.[0] && <img src={resolveImageUrl(item.imageUrls[0])} alt={item.productName} />}</div>
                   <div className="cart-line-info"><h2>{item.productName}</h2><div className="cart-line-meta"><span>Unit price <strong>{formatPrice(item.unitPrice)}</strong></span></div>
                     <div className="cart-quantity-control" aria-label={`Quantity for ${item.productName}`}>
                       <button type="button" disabled={updatingProductId !== null} onClick={() => updateQuantity(item, item.quantity - 1)} aria-label={`Decrease ${item.productName} quantity`}>−</button>

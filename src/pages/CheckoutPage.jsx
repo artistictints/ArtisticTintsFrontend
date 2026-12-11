@@ -2,24 +2,16 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import AddressManager from '../components/AddressManager.jsx';
-import { shopRequest } from '../api/shopApi.js';
+import { apiBaseUrl, resolveImageUrl, shopRequest } from '../api/shopApi.js';
 import { notifyCartChanged } from '../api/cartEvents.js';
 import { startHostedCheckout } from '../utils/checkout.js';
 import { deliveryWindow, formatDeliveryDate, shippingChargeFor } from '../utils/delivery.js';
-
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
-  || `${window.location.protocol}//${window.location.hostname}:8082`;
 
 function formatPrice(value) {
   const amount = Number(value);
   return `₹${Number.isFinite(amount)
     ? amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
     : '0.00'}`;
-}
-
-function imageSource(url) {
-  if (!url) return '';
-  return /^https?:\/\//i.test(url) ? url : `${apiBaseUrl}${url}`;
 }
 
 export default function CheckoutPage({ productId }) {
@@ -355,7 +347,7 @@ export default function CheckoutPage({ productId }) {
                   <article className="checkout-summary-item" key={item.key || item.cartItemId}>
                     <div className="checkout-summary-image">
                       {item.imageUrls?.[0]
-                        ? <img alt={item.productName} src={imageSource(item.imageUrls[0])} />
+                        ? <img alt={item.productName} src={resolveImageUrl(item.imageUrls[0])} />
                         : <span aria-hidden="true">AT</span>}
                     </div>
                     <div>

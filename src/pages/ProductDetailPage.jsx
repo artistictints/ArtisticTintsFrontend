@@ -1,22 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
-import { shopRequest } from '../api/shopApi.js';
+import { apiBaseUrl, resolveImageUrl, shopRequest } from '../api/shopApi.js';
 import { notifyCartChanged } from '../api/cartEvents.js';
-
-const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL
-  || `${window.location.protocol}//${window.location.hostname}:8082`;
-const apiBaseUrl = ['localhost', '127.0.0.1'].includes(window.location.hostname)
-  ? configuredApiBaseUrl
-  : window.location.origin;
 
 function formatPrice(price) {
   const amount = Number(price);
   return `₹${Number.isFinite(amount) ? amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : price}`;
-}
-
-function imageSource(url) {
-  return /^https?:\/\//i.test(url) ? url : `${apiBaseUrl}${url}`;
 }
 
 export default function ProductDetailPage({ productId }) {
@@ -110,7 +100,7 @@ export default function ProductDetailPage({ productId }) {
           <div className="product-detail-layout">
             <div className="product-detail-image">
               {product.imageUrls?.[0]
-                ? <img src={imageSource(product.imageUrls[0])} alt={product.name} />
+                ? <img src={resolveImageUrl(product.imageUrls[0])} alt={product.name} />
                 : <span aria-hidden="true">AT</span>}
             </div>
             <section className="product-detail-info" aria-labelledby="product-detail-title">

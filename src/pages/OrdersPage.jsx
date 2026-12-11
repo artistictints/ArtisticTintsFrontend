@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
-import { shopRequest } from '../api/shopApi.js';
+import { resolveImageUrl, shopRequest } from '../api/shopApi.js';
 import { formatDeliveryDate } from '../utils/delivery.js';
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
-  || `${window.location.protocol}//${window.location.hostname}:8082`;
 
 function formatPrice(value) {
   const amount = Number(value);
@@ -28,10 +26,6 @@ function deliveryAddressText(delivery) {
     delivery.country || 'India'].filter(Boolean).join(', ');
 }
 
-function imageSource(imageUrl) {
-  if (!imageUrl) return '';
-  return imageUrl.startsWith('http') ? imageUrl : `${apiBaseUrl}${imageUrl}`;
-}
 
 function paymentMethodLabel(order) {
   const method = String(order.paymentMethod).toUpperCase();
@@ -216,7 +210,7 @@ export default function OrdersPage() {
                       <div className="order-upi-details">
                         <span><small>UPI reference</small><strong>{order.upiReference || '—'}</strong></span>
                         {order.upiScreenshotUrl && (
-                          <a href={imageSource(order.upiScreenshotUrl)} rel="noreferrer" target="_blank">
+                          <a href={resolveImageUrl(order.upiScreenshotUrl)} rel="noreferrer" target="_blank">
                             View payment screenshot
                           </a>
                         )}
@@ -266,7 +260,7 @@ export default function OrdersPage() {
                                 <div className="order-product-cell">
                                   <div className="order-product-image">
                                     {item.imageUrl
-                                      ? <img src={imageSource(item.imageUrl)} alt={item.productName} loading="lazy" />
+                                      ? <img src={resolveImageUrl(item.imageUrl)} alt={item.productName} loading="lazy" />
                                       : <span aria-hidden="true">AT</span>}
                                   </div>
                                   <strong>{item.productName}</strong>
